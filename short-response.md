@@ -12,7 +12,7 @@ Express is described as a framework that "wraps" `node:http`. What does that mea
 
 **Your answer here**:
 
----
+--- node:http runs the server, but Express adds a simpler layer on top so you don’t have to handle everything manually. With `node:http`, you have to manually write the routing logic and handle the response yourself, checking the request method, matching the URL, setting headers, and sending the data. With Express, you use built-in methods like `app.get()` and `res.json()`, and Express takes care of the repetitive setup behind the scenes, like routing, setting headers, and converting objects to JSON.
 
 ## Question 2: Endpoints, Controllers, and Middleware
 
@@ -20,7 +20,9 @@ What are **controllers** and **middleware** in Express? What are each responsibl
 
 **Your answer here**:
 
----
+--- In Express, **middleware** are functions that run **before the controller** and can check or modify the request, handle authentication, or do other tasks. A **controller** is a function that contains the **main logic** for a route and sends the final response. When a request comes in, it first goes through middleware, and then the controller handles it and returns the response.
+
+
 
 ## Question 3: Query Strings and Route Parameters
 
@@ -28,10 +30,13 @@ How are **query strings** and **route parameters** similar? How are they differe
 
 **Your answer here**:
 
----
+--- Query strings and route parameters are similar because they both send information from the client to the server through the URL, help the server decide what data to return, and are accessed through the req object in Express. The difference is that route parameters are part of the URL path and are used to identify a specific resource. Query strings come after a ? in the URL and are used to filter or modify results
+
 
 ## Question 4: Same-Origin Requests
 
 For API fetch calls from a client-side application, explain the difference between fetching from endpoints with relative paths like `/api/quotes` and fetching from endpoints with a full URL like `https://dog.ceo/api/breeds/image/random`. Why do we not send a fetch using a url like `http://localhost:8080/api/quotes`?
 
 **Your answer here**:
+
+--- A relative path like `/api/quotes` sends a request to the same server as the client application, while a full URL like `https://dog.ceo/api/breeds/image/random` sends a request to an external server. We avoid using `http://localhost:8080/api/quotes` because localhost only works on your machine and would not work when the app is deployed.
